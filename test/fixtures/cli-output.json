@@ -1,0 +1,44 @@
+{
+  "answer": "2026-09-18 22:42:19 | @sample_alice | 気づけば開催まであと2週間！！！！！\n当日は台本なし、参加者からの質問も拾える楽しい会にしたいので乞うご期待！！！\n\n風邪をひかないようにせねば！😷笑\n#サンプル勉強会 | https://x.com/sample_alice/status/2100943501725270017\n2026-09-18 12:27:19 | @sample_bob | サンプル勉強会#1「これからのデータ基盤を語る」 に参加を申し込みました！ https://example.com/event/123/?utm_campaign=event_participate_to_follower&utm_source=notifications&utm_medium=twitter #サンプル勉強会 | https://x.com/sample_bob/status/2100788732373237762\n2026-09-15 20:59:35 | @sample_carol | 主催のみなさん、幅広い活躍\n\n#サンプルLT祭  #サンプル勉強会 | https://x.com/sample_carol/status/2099830485369749507\n2026-09-08 13:31:51 | @sample_alice | アイキャッチの縦横比が合っていなかったので、告知ページの画像を16:9に変更した！！\n\nサンプル勉強会#1「これからのデータ基盤を語る」 \nhttps://example.com/event/123/ #サンプル勉強会 | https://x.com/sample_alice/status/2097181094993461252\n2026-09-03 18:12:11 | @sample_dave | サンプル勉強会#1「これからのデータ基盤を最強にするには？」 https://example.com/event/123/ #サンプル勉強会 | https://x.com/sample_dave/status/2095439704324308997\n2026-09-03 11:05:45 | @sample_erin | 設計の考え方は、データモデリングやデータエンジニアリングの領域でも役に立ち、学ぶ価値は高い、という立ち位置から、ほかの登壇者の人たちと、ざっくばらんな情報交換や意見交換をしたいと思っています。\n\nサンプル勉強会#1 https://example.com/event/123/ #サンプル勉強会 | https://x.com/sample_erin/status/2095332389327732742\n2026-08-18 18:10:00 | @sample_alice | ちょうど初めてのオフライン開催をしていた1年前、次は配信もしたいですね〜という話をして、あれから少しずつ形になっていい感じの企画に…！！！！！\n\nめちゃめちゃ楽しみでーす🔥🔥\n#サンプル勉強会 | https://x.com/sample_alice/status/2089640949952020487\n2026-05-25 17:37:07 | @sample_frank | #サンプル勉強会 に続いてチャレンジしてみようかな\n#サンプルスタディ | https://x.com/sample_frank/status/2058829706479796232",
+  "citations": [
+    "https://x.com/i/status/2095439704324308997",
+    "https://x.com/i/status/2097181094993461252",
+    "https://x.com/i/status/2100943501725270017",
+    "https://x.com/i/status/2095332389327732742",
+    "https://x.com/i/status/2058829706479796232",
+    "https://x.com/i/status/2099830485369749507",
+    "https://x.com/i/status/2089640949952020487",
+    "https://x.com/i/status/2100788732373237762"
+  ],
+  "raw_id": "00000000-0000-4000-8000-000000000000",
+  "model": "grok-4.5",
+  "credential_source": "xai-oauth",
+  "degraded": false,
+  "include": [
+    "x_search_call"
+  ],
+  "include_fallback": false,
+  "search_calls": [
+    {
+      "type": "custom_tool_call",
+      "name": "x_keyword_search",
+      "status": "completed",
+      "call_id": "xs_call-00000000-0000-4000-8000-000000000000-0",
+      "input": {
+        "query": "#サンプル勉強会 -filter:replies -filter:retweets",
+        "limit": "10",
+        "mode": "Latest"
+      }
+    }
+  ],
+  "sources": [
+    "https://x.com/i/status/2095439704324308997",
+    "https://x.com/i/status/2097181094993461252",
+    "https://x.com/i/status/2100943501725270017",
+    "https://x.com/i/status/2095332389327732742",
+    "https://x.com/i/status/2058829706479796232",
+    "https://x.com/i/status/2099830485369749507",
+    "https://x.com/i/status/2089640949952020487",
+    "https://x.com/i/status/2100788732373237762"
+  ]
+}
