@@ -1,0 +1,185 @@
+/* 表示側の見た目、すべてvw基準。
+   帯の形と既定の配色はテーマ（html[data-theme]）で切り替える。
+   設定ファイルで色を指定すると、サーバーが下の変数の一部をhtml要素のstyleで上書きする（src/theme.ts）
+   ブラウザソースは1920×160を想定 */
+
+:root {
+  /* dark（既定）: 暗色の帯 + 斜めに切ったラベル */
+  --accent: #e89a3c;
+  --band-h: 5.6rem;
+  --band-bg: linear-gradient(135deg, rgba(27, 31, 46, 0.92), rgba(14, 17, 24, 0.92));
+  --band-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --label-bg: var(--accent);
+  --label-fg: #111;
+  --label-clip: polygon(0 0, 100% 0, calc(100% - 1.6rem) 100%, 0 100%);
+  --label-pad-r: 2.8rem;
+  --icon-bg: #111;
+  --icon-fg: var(--accent);
+  --box-bg: transparent;
+  --box-margin: 0;
+  --box-radius: 0;
+  --text-fg: #fff;
+  --user-fg: #4fc3f7;
+  --sep-bg: rgba(255, 255, 255, 0.3);
+}
+
+/* light: アクセント色の帯 + 白い角丸の枠に黒文字 */
+html[data-theme="light"] {
+  --accent: #1da1f2;
+  --band-bg: var(--accent);
+  --band-shadow: 0 0.4rem 0.9rem rgba(0, 60, 120, 0.35);
+  --label-bg: transparent;
+  --label-fg: #fff;
+  --label-clip: none;
+  --label-pad-r: 1.4rem;
+  --icon-bg: #fff;
+  --icon-fg: var(--accent);
+  --box-bg: #fff;
+  --box-margin: 0.7rem 0.9rem 0.7rem 0;
+  --box-radius: 0.9rem;
+  --text-fg: #111;
+  --user-fg: var(--accent);
+  --sep-bg: rgba(0, 0, 0, 0.2);
+}
+
+html {
+  font-size: 1vw;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+  font-kerning: normal;
+}
+
+/* 帯。初期状態は透明（隠れている）。ズームは帯の中心を基準に */
+.band {
+  position: fixed;
+  top: 0.8rem;
+  left: 1.2rem;
+  right: 1.2rem;
+  height: var(--band-h);
+  display: flex;
+  align-items: stretch;
+  border-radius: 1.4rem;
+  overflow: hidden;
+  background: var(--band-bg);
+  box-shadow: var(--band-shadow);
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+
+/* 左のラベル部: アイコン + ハッシュタグ文字 */
+.label {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0 var(--label-pad-r) 0 1.4rem;
+  background: var(--label-bg);
+  color: var(--label-fg);
+  clip-path: var(--label-clip);
+  font-size: 2.4rem;
+  font-weight: 900;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* CSSだけのアイコン: 吹き出しの中に#。隠れている間（.band.idle）は動かさない */
+.icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 2.6rem;
+  border-radius: 0.9rem;
+  background: var(--icon-bg);
+  animation: breathe 3s ease-in-out infinite;
+}
+.band.idle .icon {
+  animation-play-state: paused;
+}
+.icon::after {
+  /* 吹き出しのしっぽ */
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  bottom: -0.35rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--icon-bg);
+  transform: rotate(45deg);
+  border-radius: 0.15rem;
+}
+.icon::before {
+  /* 「#」: 縦棒2本 + 横棒2本をgradientで描き、少し斜めに。しっぽより手前に描く */
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0.55rem 0.7rem;
+  transform: skewX(-12deg);
+  background:
+    linear-gradient(var(--icon-fg), var(--icon-fg)) 25% 0 / 0.22rem 100% no-repeat,
+    linear-gradient(var(--icon-fg), var(--icon-fg)) 75% 0 / 0.22rem 100% no-repeat,
+    linear-gradient(var(--icon-fg), var(--icon-fg)) 0 28% / 100% 0.22rem no-repeat,
+    linear-gradient(var(--icon-fg), var(--icon-fg)) 0 72% / 100% 0.22rem no-repeat;
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* テロップの枠（lightでは白い角丸の箱、darkでは透明） */
+.viewport {
+  flex: 1 1 auto;
+  position: relative;
+  margin: var(--box-margin);
+  border-radius: var(--box-radius);
+  background: var(--box-bg);
+  overflow: hidden;
+}
+
+/* 流れる領域。両端を薄くして、文字が「切れる」のではなく「溶けて入る/出る」ように。停止余白はこの外側 */
+.track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.2rem, #000 calc(100% - 1.2rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1.2rem, #000 calc(100% - 1.2rem), transparent);
+}
+
+/* 流れる本体。初期位置は右端の外（何も見えない） */
+.telop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  will-change: transform;
+  transform: translate3d(100vw, 0, 0);
+}
+.body {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--text-fg);
+  line-height: 1;
+}
+.sep {
+  width: 0.2rem;
+  height: 1.6rem;
+  background: var(--sep-bg);
+  border-radius: 0.1rem;
+}
+.user {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--user-fg);
+  opacity: 0.85;
+  line-height: 1;
+}
