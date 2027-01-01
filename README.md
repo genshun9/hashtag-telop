@@ -4,6 +4,10 @@
 
 [English](README.en.md)
 
+![a.jsonの見た目](examples/a.gif)
+
+![b.jsonの見た目](examples/b.gif)
+
 ## 準備
 
 - Node.js 22.18以上
@@ -57,14 +61,6 @@ node src/main.ts <設定ファイル>
 | `a.json` | `hashtag`だけ。残りは既定値 |
 | `b.json` | `dark`ですべての色を指定 |
 | `c.json` | `light`でアクセントと本文の色だけを指定 |
-
-`a.json`の見た目
-
-![a.jsonの見た目](examples/a.gif)
-
-`b.json`の見た目
-
-![b.jsonの見た目](examples/b.gif)
 
 全項目は以下
 
