@@ -60,6 +60,14 @@ Copy one of the examples in `examples/` and edit it. Only `hashtag` is required!
 | `b.json` | `dark` with every color set |
 | `c.json` | `light` with only the accent and text colors set |
 
+How `a.json` looks
+
+![How a.json looks](examples/a.gif)
+
+How `b.json` looks
+
+![How b.json looks](examples/b.gif)
+
 All keys:
 
 ```json

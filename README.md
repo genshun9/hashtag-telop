@@ -58,6 +58,14 @@ node src/main.ts <設定ファイル>
 | `b.json` | `dark`ですべての色を指定 |
 | `c.json` | `light`でアクセントと本文の色だけを指定 |
 
+`a.json`の見た目
+
+![a.jsonの見た目](examples/a.gif)
+
+`b.json`の見た目
+
+![b.jsonの見た目](examples/b.gif)
+
 全項目は以下
 
 ```json
