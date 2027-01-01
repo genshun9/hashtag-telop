@@ -7,7 +7,7 @@ import { createCollector, type FetchRecord } from "./collector.ts";
 import { MAX_CHARS, loadConfig } from "./config.ts";
 import { createJsonlWriter, log } from "./log.ts";
 import { DEMO_INTERVAL_MS, createDemoSource } from "./source/demo.ts";
-import { GROK_AUTH_HELP, detectGrokAuth } from "./source/grok-auth.ts";
+import { GROK_AUTH_HELP, GROK_AUTH_RETRY_HELP, detectGrokAuth, isGrokAuthError } from "./source/grok-auth.ts";
 import { createGrokCliSource } from "./source/grok-cli.ts";
 import { themeVars } from "./theme.ts";
 import type { PostSource } from "./types.ts";
@@ -64,13 +64,22 @@ const collector = createCollector({ startedAt: Date.now(), normalize: { hashtag,
 
 // 取得のたびにコンソールとログファイルへ記録する。デモは流したサンプルをコンソールに出すだけ
 const jsonl = demo ? null : createJsonlWriter(path.join(ROOT, "logs"));
+let authHelpShown = false; // 認証の直し方は、失敗が続くあいだ1回だけ出す
 function onFetch(r: FetchRecord) {
   if (demo) {
     for (const p of r.fresh) log(`サンプルを流します: @${p.user} ${p.text}`);
     return;
   }
   jsonl?.write({ type: "fetch", ...r });
-  if (!r.ok) return log("取得失敗:", r.error);
+  if (!r.ok) {
+    log("取得失敗:", r.error);
+    if (isGrokAuthError(r.error) && !authHelpShown) {
+      for (const line of GROK_AUTH_RETRY_HELP) log(line);
+      authHelpShown = true;
+    }
+    return;
+  }
+  authHelpShown = false;
   if (r.unparsed.length) log("本文を取れなかった投稿ID:", r.unparsed.join(","));
   for (const p of r.skipped.empty) log(`本文が空なのでスキップ: @${p.user} ${p.id}`);
   log(`取得 回答${r.answered}件 / 新規${r.fresh.length}件 / 累計${r.total}件`);

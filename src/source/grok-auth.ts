@@ -14,9 +14,22 @@ export function detectGrokAuth(): string | null {
   return null;
 }
 
-/** 認証が無いときに表示する、用意の仕方 */
-export const GROK_AUTH_HELP = [
-  "Xの投稿を取得するための認証情報が見つかりません。次のどちらかを用意してください:",
+const GROK_AUTH_OPTIONS = [
   `  - Grokのサブスクリプションでログインする: npx -y ${CLI_PACKAGE} login --open`,
   "  - xAIのAPIキーを使う: 環境変数XAI_API_KEYを設定する（console.x.aiで発行）",
 ];
+
+/** 認証が無いときに表示する、用意の仕方 */
+export const GROK_AUTH_HELP = ["Xの投稿を取得するための認証情報が見つかりません。次のどちらかを用意してください:", ...GROK_AUTH_OPTIONS];
+
+/** 取得が認証で失敗したときに表示する、直し方 */
+export const GROK_AUTH_RETRY_HELP = ["認証が通りませんでした（ログインの期限切れなど）。次のどちらかを用意し直してください:", ...GROK_AUTH_OPTIONS];
+
+/**
+ * 取得失敗の理由が認証かを、CLIのエラー文言で見分ける。
+ * 起動時のdetectGrokAuthはログイン情報のファイルがあるかしか見ないので、中身が無効なときは取得して初めて分かる。
+ * 文言はCLI（バージョン固定）のもの。CLIを上げるときはここも確かめる
+ */
+export function isGrokAuthError(message: string): boolean {
+  return /refresh token|No Grok OAuth token/i.test(message);
+}
